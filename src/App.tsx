@@ -1,23 +1,17 @@
-
 import { Guitar } from './components/Guitar.js'
 import { Footer } from './components/Footer.js'
-import { useCart } from './hooks/useCart.js'
 import { Header } from './components/Header.js'
+import { Categories } from './components/Categories.js'
+import { Featured } from './components/Featured.js'
 import { useEffect, useReducer } from 'react'
 import { cartReducer, initialCartState } from './reducers/cart-reducer.js'
 
-
 function App() {
-
-
-  const [state, dispatch] = useReducer(cartReducer, initialCartState,)
-
-  console.log('state', state)
+  const [state, dispatch] = useReducer(cartReducer, initialCartState)
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(state.cart))
   }, [state.cart])
-
 
   return (
     <>
@@ -26,8 +20,12 @@ function App() {
         dispatch={dispatch}
       />
 
-      <main className="container-xl mt-5">
-        <h2 className="text-center">Nuestra Colección</h2>
+      <Categories />
+
+      <Featured />
+
+      <main className="container-xl mt-5 pb-5">
+        <h2 className="section-title text-center text-uppercase">The <span className="neon-text">Collection</span></h2>
 
         <div className="row mt-5">
           {state.data.map(guitar => (
@@ -40,9 +38,7 @@ function App() {
         </div>
       </main>
 
-
       <Footer />
-
     </>
   )
 }
