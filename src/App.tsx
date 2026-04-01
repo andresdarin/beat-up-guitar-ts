@@ -1,7 +1,6 @@
 
 import { Guitar } from './components/Guitar.js'
 import { Footer } from './components/Footer.js'
-import { useCart } from './hooks/useCart.js'
 import { Header } from './components/Header.js'
 import { useEffect, useReducer } from 'react'
 import { cartReducer, initialCartState } from './reducers/cart-reducer.js'

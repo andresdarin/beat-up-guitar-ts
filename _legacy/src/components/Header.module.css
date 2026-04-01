@@ -1,0 +1,257 @@
+.headerContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh; /* changed to min-height for safety */
+  position: relative;
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+}
+
+.leftSide {
+  background-color: #fff;
+  position: relative;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rightSide {
+  background-color: #000;
+  color: #fff;
+  position: relative;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* subtle geometric pattern - dots */
+  background-image: radial-gradient(#333 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin-left: 6rem; /* space for slider */
+  margin-top: 1rem;
+  z-index: 5;
+}
+
+.navLink {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+  letter-spacing: 1px;
+}
+
+.navLink:hover {
+  color: #e99401; /* Using the primary color from index.css for consistency, or the red accent? let's use the orange-gold from index.css as primary, or red as requested. Prompt said Accent Color: Red/Blue. I'll stick to Red for accent. */
+  color: #dc3545; /* Bootstrap red */
+}
+
+.numberSlider {
+  position: absolute;
+  left: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ccc;
+  z-index: 5;
+}
+
+.sliderActive {
+  color: #000;
+  font-size: 2rem;
+  position: relative;
+}
+
+.sliderActive::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 10px;
+    height: 2px;
+    background: #000;
+}
+
+.arrow {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #ccc;
+}
+
+.heroContent {
+  max-width: 600px;
+  padding-left: 2rem;
+  margin-left: auto; /* Push to the right */
+  margin-right: 2rem;
+  z-index: 2;
+  position: relative;
+}
+
+.title {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.subHeadline {
+  font-size: 1.5rem;
+  color: #dc3545; /* Red accent */
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  letter-spacing: 4px;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin-bottom: 2.5rem;
+  max-width: 450px;
+  line-height: 1.6;
+}
+
+.price {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.buyButton {
+  background-color: #dc3545;
+  color: #fff;
+  padding: 1.2rem 4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-top: 2rem;
+}
+
+.buyButton:hover {
+  background-color: #bb2d3b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+}
+
+.guitarImage {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  transform: translate(-50%, -50%) rotate(10deg);
+  height: 80vh; /* Large height */
+  z-index: 10;
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5));
+  pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.socials {
+  position: absolute;
+  bottom: 3rem;
+  right: 4rem;
+  display: flex;
+  gap: 2rem;
+  z-index: 5;
+}
+
+.socialLink {
+  color: #666;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+  letter-spacing: 1px;
+}
+
+.socialLink:hover {
+  color: #dc3545;
+}
+
+.cartContainer {
+  position: absolute;
+  top: 2rem;
+  right: 4rem;
+  z-index: 20;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .title {
+        font-size: 3.5rem;
+    }
+    .guitarImage {
+        height: 70vh;
+    }
+}
+
+@media (max-width: 992px) {
+  .headerContainer {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
+  }
+
+  .leftSide {
+    padding-bottom: 10rem; /* Space for image overlap */
+    min-height: 40vh;
+  }
+
+  .rightSide {
+    padding: 4rem 2rem;
+    padding-top: 10rem; /* Space for image overlap */
+  }
+
+  .guitarImage {
+    position: absolute;
+    left: 50%;
+    top: 40%; /* Position between sections */
+    transform: translate(-50%, -50%) rotate(90deg); /* Horizontal on mobile? or keep vertical but smaller */
+    transform: translate(-50%, -50%) rotate(15deg);
+    height: 50vh;
+  }
+
+  .nav {
+      margin-left: 0;
+      justify-content: center;
+  }
+
+  .numberSlider {
+      display: none; /* Hide on mobile for simplicity */
+  }
+
+  .heroContent {
+      padding-left: 0;
+      text-align: center;
+      margin: 0 auto;
+  }
+
+  .cartContainer {
+      right: 2rem;
+  }
+
+  .socials {
+      position: relative;
+      bottom: auto;
+      right: auto;
+      justify-content: center;
+      margin-top: 3rem;
+  }
+}

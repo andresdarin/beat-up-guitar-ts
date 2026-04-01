@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react"
-import type { Guitar, GuitarItem } from "../types/Guitar.js"
+import { useState } from "react"
+import type { GuitarItem } from "../types/Guitar.js"
 
 export const useCart = () => {
 
